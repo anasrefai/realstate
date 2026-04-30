@@ -1,0 +1,190 @@
+
+<style>
+  .section { margin-bottom: 2rem; }
+  .section-label { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-tertiary); margin-bottom: 0.75rem; }
+  .card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem; }
+  .swatch-row { display: flex; gap: 8px; }
+  .swatch { height: 48px; border-radius: var(--border-radius-md); flex: 1; display: flex; align-items: flex-end; padding: 6px 8px; }
+  .swatch span { font-size: 10px; font-weight: 500; }
+  .tag { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; margin: 3px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .mini-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 1rem; }
+  .big-num { font-size: 28px; font-weight: 500; color: var(--color-text-primary); line-height: 1; }
+  .stat-label { font-size: 12px; color: var(--color-text-secondary); margin-top: 4px; }
+  .divider { border: none; border-top: 0.5px solid var(--color-border-tertiary); margin: 1.5rem 0; }
+  .logo-mock { background: #0a2818; border-radius: var(--border-radius-lg); padding: 2rem; display: flex; align-items: center; justify-content: center; gap: 16px; }
+  .logo-icon { width: 52px; height: 52px; }
+  .persona-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 1rem; border-left: 2.5px solid #C5A24B; }
+  .tone-pill { background: #f5ede0; color: #7a5a1a; border-radius: 999px; padding: 5px 14px; font-size: 13px; display: inline-block; margin: 3px; }
+  .vs-row { display: flex; align-items: center; gap: 12px; }
+  .vs-bad { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 8px 12px; flex: 1; font-size: 13px; color: var(--color-text-secondary); }
+  .vs-good { background: #f0f9f4; border-radius: var(--border-radius-md); padding: 8px 12px; flex: 1; font-size: 13px; color: #1a5c35; }
+  .vs-arrow { font-size: 16px; color: var(--color-text-tertiary); flex-shrink: 0; }
+</style>
+
+<div style="padding: 1.5rem 0;">
+
+  <div class="section">
+    <div class="section-label">Brand overview</div>
+    <div class="card">
+      <div class="logo-mock" style="margin-bottom: 1.25rem;">
+        <svg class="logo-icon" viewBox="0 0 52 52" fill="none">
+          <rect width="52" height="52" rx="26" fill="#0a2818"/>
+          <g transform="translate(8,6)">
+            <rect x="16" y="28" width="3" height="14" rx="1.5" fill="#C5A24B"/>
+            <rect x="12" y="22" width="3" height="20" rx="1.5" fill="#C5A24B" opacity=".85"/>
+            <rect x="20" y="18" width="3" height="24" rx="1.5" fill="#C5A24B" opacity=".9"/>
+            <rect x="8"  y="26" width="3" height="16" rx="1.5" fill="#C5A24B" opacity=".7"/>
+            <rect x="24" y="12" width="3" height="30" rx="1.5" fill="#C5A24B"/>
+            <rect x="4"  y="30" width="3" height="12" rx="1.5" fill="#C5A24B" opacity=".55"/>
+          </g>
+        </svg>
+        <div>
+          <div style="font-size: 22px; font-weight: 500; color: #C5A24B; letter-spacing: 0.12em;">FANCY</div>
+          <div style="font-size: 11px; color: #8aab96; letter-spacing: 0.2em; margin-top: 2px;">REAL ESTATE</div>
+        </div>
+      </div>
+      <p style="font-size: 14px; color: var(--color-text-secondary); margin: 0; line-height: 1.7;">Jordan's most direct and energetic real estate agency. FANCY sells aspiration at every price point — from a 68K roof apartment to a 1M villa — using short-form video, bold Arabic copy, and a "you can't miss this deal" urgency that feels personal, not corporate.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Social proof snapshot</div>
+    <div class="grid3">
+      <div class="mini-card">
+        <div class="big-num">28.2K</div>
+        <div class="stat-label">Instagram followers</div>
+      </div>
+      <div class="mini-card">
+        <div class="big-num">6.7K</div>
+        <div class="stat-label">Facebook followers</div>
+      </div>
+      <div class="mini-card">
+        <div class="big-num">297</div>
+        <div class="stat-label">Posts published</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <div class="section">
+    <div class="section-label">Brand color system</div>
+    <div class="card">
+      <div style="font-size: 13px; color: var(--color-text-secondary); margin-bottom: 1rem;">Primary palette — deep forest green anchors authority; gold signals luxury; off-white provides breathing room.</div>
+      <div class="swatch-row" style="margin-bottom: 8px;">
+        <div class="swatch" style="background:#0a2818;"><span style="color:#C5A24B;">Deep forest</span></div>
+        <div class="swatch" style="background:#183d25;"><span style="color:#8aab96;">Dark pine</span></div>
+        <div class="swatch" style="background:#C5A24B;"><span style="color:#3a2800;">Prestige gold</span></div>
+        <div class="swatch" style="background:#e8d5a3;"><span style="color:#7a5a1a;">Warm ivory</span></div>
+        <div class="swatch" style="background:#f5f2ec; border: 0.5px solid #ddd;"><span style="color:#555;">Pearl white</span></div>
+      </div>
+      <div class="swatch-row">
+        <div class="swatch" style="background:#1a1a1a;"><span style="color:#666;">Near black</span></div>
+        <div class="swatch" style="background:#e74c3c;"><span style="color:#fff;">Urgency red</span></div>
+        <div class="swatch" style="background:#27ae60;"><span style="color:#fff;">Sold green</span></div>
+        <div class="swatch" style="background:#f0f0f0; border: 0.5px solid #ddd;"><span style="color:#888;">Light gray</span></div>
+        <div class="swatch" style="background:#2c2c2c;"><span style="color:#aaa;">Charcoal</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Typography system</div>
+    <div class="card">
+      <div class="grid2">
+        <div>
+          <div style="font-size: 11px; color: var(--color-text-tertiary); margin-bottom: 6px;">English headlines</div>
+          <div style="font-size: 20px; font-weight: 500; color: var(--color-text-primary);">Playfair Display</div>
+          <div style="font-size: 13px; color: var(--color-text-secondary);">Luxury serif — used for hero headings and property names</div>
+        </div>
+        <div>
+          <div style="font-size: 11px; color: var(--color-text-tertiary); margin-bottom: 6px;">Arabic / body</div>
+          <div style="font-size: 20px; font-weight: 500; color: var(--color-text-primary);">Cairo / Tajawal</div>
+          <div style="font-size: 13px; color: var(--color-text-secondary);">Modern Arabic sans — clean, readable, high-energy</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <div class="section">
+    <div class="section-label">Brand voice and tone</div>
+    <div style="margin-bottom: 12px;">
+      <span class="tone-pill">Bold</span>
+      <span class="tone-pill">Urgent</span>
+      <span class="tone-pill">Direct</span>
+      <span class="tone-pill">Aspirational</span>
+      <span class="tone-pill">Street-smart luxury</span>
+      <span class="tone-pill">Personal</span>
+      <span class="tone-pill">High energy</span>
+    </div>
+    <div class="card">
+      <div style="font-size: 12px; color: var(--color-text-tertiary); margin-bottom: 10px;">Voice translation — how copy sounds</div>
+      <div class="vs-row" style="margin-bottom: 8px;">
+        <div class="vs-bad">We offer premium residential solutions in prime locations.</div>
+        <div class="vs-arrow">→</div>
+        <div class="vs-good">تخيل! فيلا في دابوق بس ٨٠٠ ألف — اتصل هلق!</div>
+      </div>
+      <div class="vs-row">
+        <div class="vs-bad">Contact us to learn more about available listings.</div>
+        <div class="vs-arrow">→</div>
+        <div class="vs-good">أوعك تفوت هاي اللقطة — السعر آخر الفيديو 🔥</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <div class="section">
+    <div class="section-label">Target audience personas</div>
+    <div class="grid2">
+      <div class="persona-card">
+        <div style="font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px;">The Upgrader</div>
+        <div style="font-size: 12px; color: var(--color-text-secondary); line-height: 1.6;">28–42, Amman professional or expat. Actively looking to buy or rent. Scrolls Reels daily. Responds to urgency, specific prices, and area names they recognise.</div>
+      </div>
+      <div class="persona-card">
+        <div style="font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px;">The Investor</div>
+        <div style="font-size: 12px; color: var(--color-text-secondary); line-height: 1.6;">35–55, landlord or real estate investor. Follows multiple agencies. Needs yield data, location details, and trust signals. Ready to move fast on a deal.</div>
+      </div>
+      <div class="persona-card">
+        <div style="font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px;">The Dreamer</div>
+        <div style="font-size: 12px; color: var(--color-text-secondary); line-height: 1.6;">22–35, not yet in the market but aspirational. Likes and saves posts. Future buyer. Brand awareness play — FANCY stays top of mind.</div>
+      </div>
+      <div class="persona-card">
+        <div style="font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px;">The Renter</div>
+        <div style="font-size: 12px; color: var(--color-text-secondary); line-height: 1.6;">Monthly furnished apartment seeker. High urgency, specific budget. Responds to "800 JD monthly" and furnished property content.</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <div class="section">
+    <div class="section-label">Brand pillars</div>
+    <div class="grid3">
+      <div class="mini-card" style="border-top: 2.5px solid #C5A24B;">
+        <div style="font-size: 13px; font-weight: 500; margin-bottom: 4px;">Radical transparency</div>
+        <div style="font-size: 12px; color: var(--color-text-secondary);">Price always shown. No gatekeeping. "السعر آخر الفيديو" builds curiosity AND trust.</div>
+      </div>
+      <div class="mini-card" style="border-top: 2.5px solid #C5A24B;">
+        <div style="font-size: 13px; font-weight: 500; margin-bottom: 4px;">Speed to deal</div>
+        <div style="font-size: 12px; color: var(--color-text-secondary);">Urgency copy, sold markers, and fast DM response create a fear of missing out.</div>
+      </div>
+      <div class="mini-card" style="border-top: 2.5px solid #C5A24B;">
+        <div style="font-size: 13px; font-weight: 500; margin-bottom: 4px;">Accessible luxury</div>
+        <div style="font-size: 12px; color: var(--color-text-secondary);">Villas at 800K and apartments at 68K — luxury is an attitude, not just a price tag.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Brand positioning statement</div>
+    <div class="card" style="border-left: 3px solid #C5A24B; border-radius: 0 var(--border-radius-lg) var(--border-radius-lg) 0;">
+      <p style="font-size: 15px; color: var(--color-text-primary); margin: 0; line-height: 1.8; font-style: italic;">"FANCY Real Estate is the most direct and exciting way to find your next home or investment in Jordan — combining the energy of social media with the trust of a seasoned expert who always tells you the price."</p>
+    </div>
+  </div>
+
+</div>
