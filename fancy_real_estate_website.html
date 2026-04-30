@@ -1,206 +1,413 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<meta name="description" content="FANCY Real Estate — Jordan's premier luxury property agency. Villas, apartments, and rooftops across Amman's finest neighbourhoods."/>
-<title>FANCY Real Estate — We Don't Build Houses, We Build a Better Life</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;800&family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="styles.css"/>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="FANCY Real Estate — Jordan's premier luxury property agency. Villas, apartments, and rooftops across Amman's finest neighbourhoods." />
+  <title>FANCY Real Estate — We Don't Build Houses, We Build a Better Life</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;800&family=Cairo:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="loader.css" />
 </head>
+
 <body>
 
-<!-- ═══ NAVIGATION ═══ -->
-<nav class="nav" id="navbar">
-  <a class="nav-logo" href="#">
-    <img src="logo.jpg" alt="FANCY Real Estate"/>
-    <div class="nav-brand">
-      <div class="nav-brand-name">FANCY</div>
-      <div class="nav-brand-sub">REAL ESTATE</div>
+  <!-- ═══ PREMIUM LOADING EXPERIENCE ═══ -->
+  <div class="loader-overlay" id="loader-overlay">
+
+    <!-- Ambient Background -->
+    <div class="loader-ambient">
+      <div class="loader-orb loader-orb--1"></div>
+      <div class="loader-orb loader-orb--2"></div>
+      <div class="loader-orb loader-orb--3"></div>
+      <div class="loader-grid"></div>
     </div>
-  </a>
-  <div class="nav-center">
-    <a class="nav-link active" href="#" onclick="scrollTo({top:0,behavior:'smooth'});return false">Home</a>
-    <a class="nav-link" href="#listings" onclick="document.getElementById('listings').scrollIntoView({behavior:'smooth'});return false">Projects</a>
-    <a class="nav-link" href="#about" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'});return false">About</a>
-    <a class="nav-link" href="#contact" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});return false">Contacts</a>
-  </div>
-  <div class="nav-right">
-    <button class="nav-search" aria-label="Search" onclick="document.getElementById('f-area').focus()">🔍</button>
-    <button class="nav-cta" onclick="document.getElementById('listings').scrollIntoView({behavior:'smooth'})">Choose Project</button>
-    <button class="hamburger" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
 
-<!-- Mobile Menu -->
-<div class="mobile-menu">
-  <a class="nav-link" href="#" onclick="scrollTo({top:0,behavior:'smooth'});return false">Home</a>
-  <a class="nav-link" href="#listings">Projects</a>
-  <a class="nav-link" href="#about">About</a>
-  <a class="nav-link" href="#contact">Contacts</a>
-  <button class="nav-cta" onclick="document.getElementById('listings').scrollIntoView({behavior:'smooth'})">Choose Project</button>
-</div>
+    <!-- Floating Particles -->
+    <div class="loader-particles">
+      <div class="loader-particle"></div>
+      <div class="loader-particle"></div>
+      <div class="loader-particle"></div>
+      <div class="loader-particle"></div>
+      <div class="loader-particle"></div>
+      <div class="loader-particle"></div>
+      <div class="loader-particle"></div>
+      <div class="loader-particle"></div>
+      <div class="loader-particle"></div>
+      <div class="loader-particle"></div>
+    </div>
 
-<!-- ═══ HERO SECTION ═══ -->
-<section class="hero" id="hero">
-  <div class="hero-bg">
-    <img src="design-house-modern-villa-with-open-plan-living-private-bedroom-wing-large-terrace-with-privacy.jpg" alt="Modern luxury villa with pool"/>
-  </div>
-  <div class="hero-overlay"></div>
-  <div class="hero-overlay-pattern"></div>
-  <div class="hero-content">
-    <div class="hero-badge"><span class="hero-dot"></span> Jordan's Premier Real Estate Agency</div>
-    <h1 class="hero-title">We Don't Build Houses,<br>We Build a <em>Better Life</em></h1>
-    <p class="hero-subtitle">Discover luxury villas, premium apartments, and exclusive rooftops across Amman's most prestigious neighbourhoods.</p>
-    <div class="hero-cats">
-      <button class="hero-cat active" data-cat="" onclick="setTab(this,'')">All</button>
-      <button class="hero-cat" data-cat="villa" onclick="setTab(this,'villa')">Houses</button>
-      <button class="hero-cat" data-cat="sale" onclick="setTab(this,'sale')">For Sale</button>
-      <button class="hero-cat" data-cat="rent" onclick="setTab(this,'rent')">For Rent</button>
+    <!-- Corner Accents -->
+    <div class="loader-corner loader-corner--tl"></div>
+    <div class="loader-corner loader-corner--tr"></div>
+    <div class="loader-corner loader-corner--bl"></div>
+    <div class="loader-corner loader-corner--br"></div>
+
+    <!-- Main Content -->
+    <div class="loader-content">
+
+      <!-- Logo with Orbital Rings -->
+      <div class="loader-logo-container">
+        <div class="loader-ring-outer"></div>
+        <div class="loader-ring-inner"></div>
+        <div class="loader-logo-glow"></div>
+        <img class="loader-logo" src="logo.jpg" alt="FANCY Real Estate" />
+      </div>
+
+      <!-- Brand Name -->
+      <div class="loader-brand">
+        <div class="loader-brand-name">FANCY</div>
+        <div class="loader-brand-sub">Real Estate Agency</div>
+      </div>
+
+      <!-- Progress System -->
+      <div class="loader-progress-container">
+        <div class="loader-progress-track">
+          <div class="loader-progress-fill" id="loader-progress-fill"></div>
+        </div>
+        <div class="loader-status-row">
+          <div class="loader-status-text">
+            <span id="loader-status-text">Preparing your experience</span>
+            <span class="loader-dots">
+              <span class="loader-dot"></span>
+              <span class="loader-dot"></span>
+              <span class="loader-dot"></span>
+            </span>
+          </div>
+          <div class="loader-percentage" id="loader-percentage">0%</div>
+        </div>
+      </div>
+
+      <!-- Tagline -->
+      <div class="loader-tagline">
+        <div class="loader-tagline-text">We Don't Build Houses, We Build a <em>Better Life</em></div>
+      </div>
+
     </div>
   </div>
-</section>
 
-<!-- ═══ FLOATING FILTER PANEL ═══ -->
-<div class="filter-float">
-  <div class="filter-card">
-    <div class="filter-label">🔍 Find Your Dream Property</div>
-    <div class="filter-grid">
-      <div class="filter-group">
-        <label>Style</label>
-        <select class="f-select" id="f-category" onchange="applyFilters()">
-          <option value="">All Types</option>
-          <option value="sale">For Sale</option>
-          <option value="rent">For Rent</option>
-          <option value="furnished">Furnished</option>
-          <option value="villa">Villa</option>
-          <option value="roof">Rooftop</option>
-          <option value="duplex">Duplex</option>
-        </select>
+  <script src="loader.js"></script>
+
+  <!-- ═══ NAVIGATION ═══ -->
+  <nav class="nav" id="navbar">
+    <a class="nav-logo" href="#">
+      <img src="logo.jpg" alt="FANCY Real Estate" />
+      <div class="nav-brand">
+        <div class="nav-brand-name">FANCY</div>
+        <div class="nav-brand-sub">REAL ESTATE</div>
       </div>
-      <div class="filter-group">
-        <label>Area</label>
-        <select class="f-select" id="f-area" onchange="applyFilters()">
-          <option value="">All Areas</option>
-        </select>
-      </div>
-      <div class="filter-group">
-        <label>Bedrooms</label>
-        <input type="number" class="f-input" id="f-minrooms" placeholder="Min" oninput="applyFilters()"/>
-      </div>
-      <div class="filter-group">
-        <label>Min Area (m²)</label>
-        <input type="number" class="f-input" id="f-minarea" placeholder="e.g. 150" oninput="applyFilters()"/>
-      </div>
-      <div style="display:flex;gap:8px">
-        <button class="btn-search" onclick="applyFilters()">Search</button>
+    </a>
+    <div class="nav-center">
+      <a class="nav-link" href="#" onclick="scrollTo({top:0,behavior:'smooth'});return false">Home</a>
+      <a class="nav-link" href="#listings"
+        onclick="document.getElementById('listings').scrollIntoView({behavior:'smooth'});return false">Projects</a>
+      <a class="nav-link" href="#contact"
+        onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});return false">Contacts</a>
+    </div>
+    <div class="nav-right">
+      <button class="nav-cta" onclick="document.getElementById('f-area').focus()">Choose
+        Project</button>
+      <button class="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu">
+    <a class="nav-link" href="#" onclick="scrollTo({top:0,behavior:'smooth'});return false">Home</a>
+    <a class="nav-link" href="#listings">Projects</a>
+    <a class="nav-link" href="#contact">Contacts</a>
+    <button class="nav-cta" onclick="document.getElementById('f-area').focus(); if(document.querySelector('.mobile-menu').classList.contains('active')){ document.querySelector('.hamburger').click(); }">Choose
+      Project</button>
+  </div>
+
+  <!-- ═══ HERO SECTION ═══ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <img src="design-house-modern-villa-with-open-plan-living-private-bedroom-wing-large-terrace-with-privacy.jpg"
+        alt="Modern luxury villa with pool" />
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-overlay-pattern"></div>
+    <div class="hero-content">
+      <div class="hero-badge"><span class="hero-dot"></span> Jordan's Premier Real Estate Agency</div>
+      <h1 class="hero-title">We Don't Build Houses,<br>We Build a <em>Better Life</em></h1>
+      <p class="hero-subtitle">Discover luxury villas, premium apartments, and exclusive rooftops across Amman's most
+        prestigious neighbourhoods.</p>
+      <div class="hero-cats">
+        <button class="hero-cat active" data-cat="" onclick="setTab(this,'')">All</button>
+        <button class="hero-cat" data-cat="villa" onclick="setTab(this,'villa')">Houses</button>
+        <button class="hero-cat" data-cat="sale" onclick="setTab(this,'sale')">For Sale</button>
+        <button class="hero-cat" data-cat="rent" onclick="setTab(this,'rent')">For Rent</button>
       </div>
     </div>
-    <!-- Hidden extras for JS compatibility -->
-    <input type="hidden" id="f-maxrooms" value=""/>
-    <input type="hidden" id="f-minprice" value=""/>
-    <input type="hidden" id="f-maxprice" value=""/>
-  </div>
-</div>
+  </section>
 
-<!-- ═══ PROPERTY LISTINGS ═══ -->
-<section class="section" id="listings">
-  <div class="section-head reveal">
+  <!-- ═══ FLOATING FILTER PANEL ═══ -->
+  <div class="filter-float">
+    <div class="filter-card">
+      <div class="filter-label"> Find Your Dream Property</div>
+      <div class="filter-grid">
+        <div class="filter-group">
+          <label>Style</label>
+          <select class="f-select" id="f-category" onchange="applyFilters()">
+            <option value="">All Types</option>
+            <option value="sale">For Sale</option>
+            <option value="rent">For Rent</option>
+            <option value="furnished">Furnished</option>
+            <option value="villa">Villa</option>
+            <option value="roof">Rooftop</option>
+            <option value="duplex">Duplex</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Area</label>
+          <select class="f-select" id="f-area" onchange="applyFilters()">
+            <option value="">All Areas</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Bedrooms</label>
+          <input type="number" class="f-input" id="f-minrooms" placeholder="Min" oninput="applyFilters()" />
+        </div>
+        <div class="filter-group">
+          <label>Price Range (JOD)</label>
+          <div class="price-inputs">
+            <input type="number" class="f-input" id="f-minprice" placeholder="Min" oninput="validatePrice(); applyFilters()" min="0" />
+            <span class="price-sep">-</span>
+            <input type="number" class="f-input" id="f-maxprice" placeholder="Max" oninput="validatePrice(); applyFilters()" min="0" />
+          </div>
+        </div>
+        <div class="filter-group">
+          <label>Min Area (m²)</label>
+          <input type="number" class="f-input" id="f-minarea" placeholder="e.g. 150" oninput="applyFilters()" min="0" />
+        </div>
+        <div class="filter-group" style="justify-content: flex-end;">
+          <button class="btn-search" onclick="applyFilters()">Search</button>
+        </div>
+      </div>
+      <!-- Hidden extras for JS compatibility -->
+      <input type="hidden" id="f-maxrooms" value="" />
+    </div>
+  </div>
+
+  <!-- ═══ PROPERTY LISTINGS ═══ -->
+  <section class="section" id="listings">
+    <div class="section-head reveal">
+      <div>
+        <h2 class="section-title">Featured <em>Listings</em></h2>
+        <p class="section-sub">Transparent pricing — your dream property awaits</p>
+        <div class="section-divider"></div>
+      </div>
+      <div class="section-meta" id="listing-count">Loading...</div>
+    </div>
+    <!-- Skeleton loaders -->
+    <div class="listings-grid" id="listings-grid">
+      <div class="card-skel">
+        <div class="skel-img"></div>
+        <div class="skel-body">
+          <div class="skel-line w60"></div>
+          <div class="skel-line w80"></div>
+          <div class="skel-line w60"></div>
+        </div>
+      </div>
+      <div class="card-skel">
+        <div class="skel-img"></div>
+        <div class="skel-body">
+          <div class="skel-line w80"></div>
+          <div class="skel-line w60"></div>
+          <div class="skel-line w80"></div>
+        </div>
+      </div>
+      <div class="card-skel">
+        <div class="skel-img"></div>
+        <div class="skel-body">
+          <div class="skel-line w60"></div>
+          <div class="skel-line w80"></div>
+          <div class="skel-line w60"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ STATS BAND ═══ -->
+  <div class="stats-band reveal" id="about">
+    <div class="stats-row">
+      <div class="stat-item">
+        <div class="stat-n">28K+</div>
+        <div class="stat-l">Instagram Followers</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-n">297</div>
+        <div class="stat-l">Posts Published</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-n" id="stat-areas-band">—</div>
+        <div class="stat-l">Areas Covered</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-n">500+</div>
+        <div class="stat-l">Deals Closed</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ CONTACT ═══ -->
+  <section class="section contact-section" id="contact">
+    <div class="contact-ambient"></div>
+    <div class="section-head reveal">
+      <div>
+        <h2 class="section-title">Get in <em>Touch</em></h2>
+        <p class="section-sub">Experience exceptional service — we usually respond within minutes.</p>
+        <div class="section-divider"></div>
+      </div>
+    </div>
+
+    <div class="contact-wrapper reveal">
+      <div class="contact-info-side">
+        <div class="contact-cards-grid">
+          <a href="https://wa.me/962790790568" target="_blank" class="c-card c-card-primary">
+            <div class="c-card-bg"></div>
+            <div class="c-card-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+              </svg>
+            </div>
+            <div class="c-card-content">
+              <div class="c-card-label">Primary WhatsApp</div>
+              <div class="c-card-val" style="direction:ltr">0790 790 568</div>
+            </div>
+            <div class="c-card-arrow">→</div>
+          </a>
+
+          <a href="tel:+962790790568" class="c-card">
+            <div class="c-card-icon">📞</div>
+            <div class="c-card-content">
+              <div class="c-card-label">International Call</div>
+              <div class="c-card-val" style="direction:ltr">+962 790 790 568</div>
+            </div>
+          </a>
+
+          <a href="https://wa.me/962775556538" target="_blank" class="c-card">
+            <div class="c-card-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+              </svg>
+            </div>
+            <div class="c-card-content">
+              <div class="c-card-label">Alternative WhatsApp</div>
+              <div class="c-card-val" style="direction:ltr">0775 556 538</div>
+            </div>
+          </a>
+
+          <div class="c-card c-card-map">
+            <div class="c-card-icon">📍</div>
+            <div class="c-card-content">
+              <div class="c-card-label">Office Location</div>
+              <div class="c-card-val">Amman, Jordan</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="trust-badge">
+          <div class="trust-dot"></div>
+          <span>Online now. Typical reply in under 5 minutes.</span>
+        </div>
+      </div>
+
+      <div class="contact-form-side">
+        <div class="c-form-header">
+          <h3 class="c-form-title">Send an Enquiry</h3>
+          <p class="c-form-sub">Looking for a specific property? Let us know what you need.</p>
+        </div>
+
+        <div class="c-form-body">
+          <div class="input-group">
+            <input type="text" id="contact-name" class="c-input" placeholder=" " required />
+            <label for="contact-name" class="c-label">Your Name</label>
+          </div>
+          <div class="input-group">
+            <input type="tel" id="contact-phone" class="c-input" placeholder=" " required />
+            <label for="contact-phone" class="c-label">Phone Number</label>
+          </div>
+          <div class="input-group">
+            <textarea id="contact-msg" class="c-input c-textarea" rows="3" placeholder=" " required></textarea>
+            <label for="contact-msg" class="c-label">How can we help you?</label>
+          </div>
+
+          <div class="c-form-actions">
+            <button class="c-btn-submit" onclick="submitToWhatsApp()">
+              <span>Contact via WhatsApp</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+              </svg>
+            </button>
+            <button class="c-btn-secondary" onclick="window.location.href='tel:+962790790568'">
+              Call Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function submitToWhatsApp() {
+      const name = document.getElementById('contact-name').value;
+      const phone = document.getElementById('contact-phone').value;
+      const msg = document.getElementById('contact-msg').value;
+
+      if (!name || !phone || !msg) {
+        alert("Please fill in all fields before submitting.");
+        return;
+      }
+
+      const text = `Hello FANCY Real Estate,\n\nName: ${name}\nPhone: ${phone}\n\nMessage:\n${msg}`;
+      const encodedText = encodeURIComponent(text);
+      window.open('https://wa.me/962790790568?text=' + encodedText, '_blank');
+    }
+  </script>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
     <div>
-      <h2 class="section-title">Featured <em>Listings</em></h2>
-      <p class="section-sub">Transparent pricing — your dream property awaits</p>
-      <div class="section-divider"></div>
+      <div class="footer-logo">FANCY</div>
+      <div class="footer-sub">REAL ESTATE · We Build a Better Life</div>
     </div>
-    <div class="section-meta" id="listing-count">Loading...</div>
-  </div>
-  <!-- Skeleton loaders -->
-  <div class="listings-grid" id="listings-grid">
-    <div class="card-skel"><div class="skel-img"></div><div class="skel-body"><div class="skel-line w60"></div><div class="skel-line w80"></div><div class="skel-line w60"></div></div></div>
-    <div class="card-skel"><div class="skel-img"></div><div class="skel-body"><div class="skel-line w80"></div><div class="skel-line w60"></div><div class="skel-line w80"></div></div></div>
-    <div class="card-skel"><div class="skel-img"></div><div class="skel-body"><div class="skel-line w60"></div><div class="skel-line w80"></div><div class="skel-line w60"></div></div></div>
-  </div>
-</section>
-
-<!-- ═══ STATS BAND ═══ -->
-<div class="stats-band reveal" id="about">
-  <div class="stats-row">
-    <div class="stat-item"><div class="stat-n">28K+</div><div class="stat-l">Instagram Followers</div></div>
-    <div class="stat-item"><div class="stat-n">297</div><div class="stat-l">Posts Published</div></div>
-    <div class="stat-item"><div class="stat-n" id="stat-areas-band">—</div><div class="stat-l">Areas Covered</div></div>
-    <div class="stat-item"><div class="stat-n">500+</div><div class="stat-l">Deals Closed</div></div>
-  </div>
-</div>
-
-<!-- ═══ CONTACT ═══ -->
-<section class="section" id="contact" style="background:var(--forest)">
-  <div class="section-head reveal">
-    <div>
-      <h2 class="section-title">Get in <em>Touch</em></h2>
-      <p class="section-sub">Reach out — we respond fast</p>
-      <div class="section-divider"></div>
+    <div class="footer-links">
+      <a class="footer-link" href="#listings">Listings</a>
+      <a class="footer-link" href="#contact">Contact</a>
     </div>
-  </div>
-  <div class="contact-grid reveal">
-    <div style="display:flex;flex-direction:column;gap:14px">
-      <div class="contact-card">
-        <div class="contact-icon">📞</div>
-        <div><div class="contact-label">Phone / WhatsApp</div><div class="contact-value" style="direction:ltr">0790 790 568</div></div>
-      </div>
-      <div class="contact-card">
-        <div class="contact-icon">📱</div>
-        <div><div class="contact-label">International</div><div class="contact-value" style="direction:ltr">+962 790 790 568</div></div>
-      </div>
-      <div class="contact-card">
-        <div class="contact-icon">💬</div>
-        <div><div class="contact-label">Alternative WhatsApp</div><div class="contact-value" style="direction:ltr">0775 556 538</div></div>
-      </div>
-      <div class="contact-card">
-        <div class="contact-icon">📍</div>
-        <div><div class="contact-label">Location</div><div class="contact-value">Amman, Jordan</div></div>
-      </div>
+    <div class="footer-social">
+      <div class="social-btn" onclick="window.open('https://www.instagram.com/fancy.real.estate.jo/','_blank')"
+        title="Instagram">📷</div>
+      <div class="social-btn" title="Facebook">📘</div>
+      <div class="social-btn" onclick="window.open('https://wa.me/962790790568','_blank')" title="WhatsApp">💬</div>
     </div>
-    <div class="contact-form">
-      <div class="contact-form-title">Send Your Enquiry</div>
-      <div class="contact-form-sub">We'll get back to you quickly</div>
-      <div class="form-group">
-        <input class="f-input" placeholder="Your name" style="background:rgba(10,40,24,.7)"/>
-        <input class="f-input" placeholder="Phone number" style="background:rgba(10,40,24,.7)"/>
-        <textarea class="f-input" rows="3" placeholder="Your message" style="background:rgba(10,40,24,.7);resize:none;height:auto"></textarea>
-        <button class="btn-gold" onclick="window.open('https://wa.me/962790790568','_blank')">📲 Contact via WhatsApp</button>
-      </div>
-    </div>
-  </div>
-</section>
+  </footer>
 
-<!-- ═══ FOOTER ═══ -->
-<footer class="footer">
-  <div>
-    <div class="footer-logo">FANCY</div>
-    <div class="footer-sub">REAL ESTATE · We Build a Better Life</div>
-  </div>
-  <div class="footer-links">
-    <a class="footer-link" href="#listings">Listings</a>
-    <a class="footer-link" href="#about">About</a>
-    <a class="footer-link" href="#contact">Contact</a>
-  </div>
-  <div class="footer-social">
-    <div class="social-btn" onclick="window.open('https://www.instagram.com/fancy.real.estate.jo/','_blank')" title="Instagram">📷</div>
-    <div class="social-btn" title="Facebook">📘</div>
-    <div class="social-btn" onclick="window.open('https://wa.me/962790790568','_blank')" title="WhatsApp">💬</div>
-  </div>
-</footer>
+  <!-- ═══ FLOATING WA ═══ -->
+  <button class="wa-float" onclick="window.open('https://wa.me/962790790568','_blank')" title="WhatsApp"
+    aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24">
+      <path
+        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+    </svg>
+  </button>
 
-<!-- ═══ FLOATING WA ═══ -->
-<button class="wa-float" onclick="window.open('https://wa.me/962790790568','_blank')" title="WhatsApp" aria-label="WhatsApp">
-  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-</button>
+  <!-- Hidden stat elements for JS -->
+  <div style="display:none"><span id="stat-props"></span><span id="stat-areas"></span></div>
 
-<!-- Hidden stat elements for JS -->
-<div style="display:none"><span id="stat-props"></span><span id="stat-areas"></span></div>
-
-<script src="data.js"></script>
-<script src="app.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
 </body>
+
 </html>

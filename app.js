@@ -29,6 +29,41 @@ const revealObs = new IntersectionObserver((entries) => {
 }, { threshold: 0.15 });
 revealEls.forEach(el => revealObs.observe(el));
 
+// ─── ACTIVE NAV STATE (SCROLL TRACKING) ───
+const navLinks = document.querySelectorAll('.nav-link');
+const trackedSections = document.querySelectorAll('section, .stats-band');
+
+const navObserverOptions = {
+  root: null,
+  rootMargin: '-50% 0px -50% 0px', // Trigger when section hits middle of viewport
+  threshold: 0
+};
+
+const navObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      let id = entry.target.id;
+      // Handle "Home" special case
+      if (id === 'hero') id = '';
+      
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        const href = link.getAttribute('href');
+        // Check both desktop and mobile links
+        if (href === '#' + id || (id === '' && href === '#')) {
+          link.classList.add('active');
+        }
+      });
+    }
+  });
+}, navObserverOptions);
+
+trackedSections.forEach(sec => {
+  if (['hero', 'listings', 'contact'].includes(sec.id)) {
+    navObserver.observe(sec);
+  }
+});
+
 // ─── PARSE PROPERTIES ───
 function parseProperty(raw, idx) {
   const desc = raw['Property Description'] || '';
@@ -115,13 +150,37 @@ function applyFilters() {
     if (p.isSold) return false;
     if (cat && !p.cats.includes(cat)) return false;
     if (area && p.loc !== area) return false;
-    if (p.price !== null) { if (p.price < minPrice || p.price > maxPrice) return false; }
+    
+    if (minPrice > 0 || maxPrice < Infinity) {
+      if (p.price === null) return false; // Exclude properties without price when filtering by price
+      if (p.price < minPrice || p.price > maxPrice) return false;
+    }
+    
     if (p.rooms !== null) { if (p.rooms < minRooms || p.rooms > maxRooms) return false; }
     if (p.area !== null && minArea > 0) { if (p.area < minArea) return false; }
     return true;
   });
   renderListings();
 }
+
+window.validatePrice = function() {
+  const minEl = document.getElementById('f-minprice');
+  const maxEl = document.getElementById('f-maxprice');
+  if (minEl && maxEl && minEl.value && maxEl.value) {
+    const minVal = parseInt(minEl.value);
+    const maxVal = parseInt(maxEl.value);
+    if (minVal > maxVal) {
+      maxEl.style.borderColor = "#e74c3c";
+      maxEl.style.boxShadow = "0 0 0 3px rgba(231,76,60,0.12)";
+    } else {
+      maxEl.style.borderColor = "";
+      maxEl.style.boxShadow = "";
+    }
+  } else if (maxEl) {
+    maxEl.style.borderColor = "";
+    maxEl.style.boxShadow = "";
+  }
+};
 
 function resetFilters() {
   ['f-category','f-area','f-minarea','f-minrooms','f-maxrooms','f-minprice','f-maxprice'].forEach(id => {
@@ -172,7 +231,7 @@ function renderListings() {
     const priceStr = formatPrice(p.price);
     const delay = Math.min(i * 0.05, 0.5);
     const waMsg = encodeURIComponent('مرحبا، أريد الاستفسار عن العقار في ' + (p.loc||'عمان'));
-    return `<div class="prop-card" style="animation-delay:${delay}s">
+    return `<div class="prop-card" style="animation-delay:${delay}s;cursor:pointer" onclick="window.location.href='detail.html?id=${p.idx}'">
       <div class="prop-img-wrap">
         ${p.img ? `<img class="prop-img" src="${p.img}" loading="lazy" alt="Property in ${p.loc}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
         <div class="prop-img-placeholder" style="display:none">🏠</div>` : `<div class="prop-img-placeholder">🏠</div>`}
@@ -188,8 +247,8 @@ function renderListings() {
         <div class="prop-desc">${p.desc.replace(/\n/g,'<br/>').replace(/\\/g,'')}</div>
       </div>
       <div class="prop-footer">
-        <button class="prop-btn" onclick="window.open('https://wa.me/962790790568?text=${waMsg}','_blank')">استفسر الآن</button>
-        <button class="prop-wa" onclick="window.open('https://wa.me/962790790568','_blank')" title="WhatsApp">${WA_SVG}</button>
+        <button class="prop-btn" onclick="event.stopPropagation();window.open('https://wa.me/962790790568?text=${waMsg}','_blank')">استفسر الآن</button>
+        <button class="prop-wa" onclick="event.stopPropagation();window.open('https://wa.me/962790790568','_blank')" title="WhatsApp">${WA_SVG}</button>
       </div>
     </div>`;
   }).join('');
